@@ -1,13 +1,12 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+module.exports = {
   reactStrictMode: true,
-  swcMinify: true,
-  images: {
-    domains: ['www.craftz.dog'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    formats: ['image/webp'],
-  },
+  async redirects() {
+    const production = 'the-flex-pms|the-flex-extension|homely|limestays|westholidays'
+    return [
+      { source: `/works/:slug(${production})`, destination: '/#experience', permanent: false },
+      { source: '/works/:path*', destination: '/#systems', permanent: false },
+      { source: '/wallpapers/:path*', destination: '/', permanent: false }
+    ]
+  }
 }
-
-module.exports = nextConfig

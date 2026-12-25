@@ -1,243 +1,98 @@
-import NextLink from 'next/link'
-import {
-  Link,
-  Container,
-  Heading,
-  Box,
-  SimpleGrid,
-  Button,
-  List,
-  ListItem,
-  useColorModeValue
-} from '@chakra-ui/react'
-import { ChevronRightIcon } from '@chakra-ui/icons'
-import Paragraph from '../components/paragraph'
-import { BioSection, BioYear } from '../components/bio'
-import Layout from '../components/layouts/article'
-import Section from '../components/section'
-import { GridItem } from '../components/grid-item'
-import { IoLogoTwitter, IoLogoGithub, IoLogoLinkedin } from 'react-icons/io5'
-import Image from 'next/image'
-import Newsletter from '../components/newsletter'
+import DotField from '../components/DotField'
+import Figure from '../components/Figure'
+import Layout from '../components/Layout'
+import PostList from '../components/PostList'
+import { APPLIED, JOBS, PAPER, RESULTS, SYSTEMS } from '../data/site'
+import { listPosts } from '../data/posts'
 
-const Home = () => (
-  <Layout>
-    <Container>
-      <Box
-        borderRadius="lg"
-        mb={6}
-        p={3}
-        textAlign="center"
-        bg={useColorModeValue('whiteAlpha.500', 'whiteAlpha.200')}
-        css={{ backdropFilter: 'blur(10px)' }}
-      >
-        Hello, I&apos;m a Software Engineer at <Link href="https://theflex.co.uk/" target="_blank">The Flex</Link> & <Link href="https://base360.ai/" target="_blank">base360.ai</Link>, based in Bangladesh.
-      </Box>
+export const getStaticProps = () => ({ props: { posts: listPosts().slice(0, 4) } })
 
-      <Box display={{ md: 'flex' }}>
-        <Box flexGrow={1}>
-          <Heading as="h2" variant="page-title">
-            Tasnimul Mohammad Fahim
-          </Heading>
-          <p>SRE-focused Software Engineer | Cloud & Observability</p>
-        </Box>
-        <Box
-          flexShrink={0}
-          mt={{ base: 4, md: 0 }}
-          ml={{ md: 6 }}
-          textAlign="center"
-        >
-          <Box
-            borderColor="whiteAlpha.800"
-            borderWidth={2}
-            borderStyle="solid"
-            w="100px"
-            h="100px"
-            display="inline-block"
-            borderRadius="full"
-            overflow="hidden"
-          >
-            <Image
-              src="/images/fahim.jpg"
-              alt="Profile image"
-              width="100"
-              height="100"
-              priority
-              sizes="100px"
-              style={{ objectFit: 'cover' }}
-            />
-          </Box>
-        </Box>
-      </Box>
-
-      <Section delay={0.1}>
-        <Heading as="h3" variant="section-title">
-          Work
-        </Heading>
-        <Paragraph>
-          <strong>Tasnimul Mohammad Fahim</strong> is an SRE-focused Software Engineer
-          with hands-on experience building observable, fault-tolerant systems for
-          multi-tenant applications handling 15K+ daily transactions. Specialized in
-          cloud infrastructure, deployment automation, and incident management—delivering
-          10x latency improvements and 80%+ reductions in detection/recovery time.
-          His stack spans Python, Go, TypeScript, FastAPI, PostgreSQL, Redis, and
-          Kubernetes, with deep expertise in Prometheus, Grafana, and SLO-driven
-          reliability practices. He architects micro-frontend systems, implements
-          defense-in-depth security (OAuth 2.0 PKCE, JWT rotation, RBAC), and builds
-          CI/CD pipelines with blue-green deployments. When not engineering reliable
-          systems, he explores algorithmic problem-solving on LeetCode.
-        </Paragraph>
-        <Box align="center" my={4}>
-          <Button
-            as={NextLink}
-            href="/works"
-            scroll={false}
-            rightIcon={<ChevronRightIcon />}
-            colorScheme="teal"
-          >
-            My portfolio
-          </Button>
-        </Box>
-      </Section>
-
-      <Section delay={0.2}>
-        <Heading as="h3" variant="section-title">
-          Bio
-        </Heading>
-        <BioSection>
-          <BioYear>2021–2025</BioYear>
-          B.Sc. in Computer Science and Engineering, BRAC University, Dhaka.
-        </BioSection>
-        <BioSection>
-          <BioYear>Sep 2025–Present</BioYear>
-          Software Engineer at The Flex & base360.ai (Remote, UK).
-        </BioSection>
-        <BioSection>
-          <BioYear>Jun 2023–Feb 2024</BioYear>
-          Full Stack Developer at Doin Tech (Remote).
-        </BioSection>
-
-        <Box align="center" my={4}>
-          <Button
-            as={NextLink}
-            href="/resume"
-            scroll={false}
-            rightIcon={<ChevronRightIcon />}
-            colorScheme="teal"
-            variant="outline"
-          >
-            View My Resume
-          </Button>
-        </Box>
-      </Section>
-
-      <Section delay={0.25}>
-        <Heading as="h3" variant="section-title">
-          Technical Skills
-        </Heading>
-        <List spacing={2}>
-          <ListItem>
-            <strong>Cloud & Infrastructure:</strong> AWS (EC2, S3, Lambda), GCP, Docker, Kubernetes, Terraform, Nginx, CI/CD
-          </ListItem>
-          <ListItem>
-            <strong>Observability & SRE:</strong> Prometheus, Grafana, OpenTelemetry, SLO/SLI, Error Budgets, MTTR/MTTD
-          </ListItem>
-          <ListItem>
-            <strong>Languages:</strong> Python, Go, Java, TypeScript, JavaScript, SQL, Bash
-          </ListItem>
-          <ListItem>
-            <strong>Databases:</strong> PostgreSQL, MySQL, MongoDB, Redis, Query Optimization, Connection Pooling
-          </ListItem>
-          <ListItem>
-            <strong>Frameworks:</strong> FastAPI, React, Next.js, Node.js, Express.js, GraphQL, gRPC
-          </ListItem>
-        </List>
-      </Section>
-
-      <Section delay={0.3}>
-        <Heading as="h3" variant="section-title">
-          I ♥
-        </Heading>
-        <Paragraph>
-          Site Reliability Engineering, Cloud Infrastructure, Observability, Problem Solving, Open Source
-        </Paragraph>
-      </Section>
-
-      <Section delay={0.3}>
-        <Heading as="h3" variant="section-title">
-          On the web
-        </Heading>
-        <List>
-          <ListItem>
-            <Link href="https://github.com/insertfahim" target="_blank">
-              <Button
-                variant="ghost"
-                colorScheme="teal"
-                leftIcon={<IoLogoGithub />}
-              >
-                @insertfahim
-              </Button>
-            </Link>
-          </ListItem>
-          <ListItem>
-            <Link href="https://x.com/beingfaahim" target="_blank">
-              <Button
-                variant="ghost"
-                colorScheme="teal"
-                leftIcon={<IoLogoTwitter />}
-              >
-                @beingfaahim
-              </Button>
-            </Link>
-          </ListItem>
-          <ListItem>
-            <Link
-              href="https://www.linkedin.com/in/insertfahim/"
-              target="_blank"
-            >
-              <Button
-                variant="ghost"
-                colorScheme="teal"
-                leftIcon={<IoLogoLinkedin />}
-              >
-                @insertfahim
-              </Button>
-            </Link>
-          </ListItem>
-        </List>
-
-        <SimpleGrid columns={[1, 2, 2]} gap={6}>
-          <GridItem
-            href="https://insertfahim.vercel.app/"
-            title="Portfolio"
-            thumbnail="/ubuntuthemeportfolio.png"
-          >
-            Ubuntu Themed Portfolio
-          </GridItem>
-          <GridItem
-            href="https://leetcode.com/u/insert_fahim/"
-            title="LeetCode Profile"
-            thumbnail="/leetcode.png"
-          >
-            Problem Solving & Competitive Programming
-          </GridItem>
-        </SimpleGrid>
-
-        <Heading as="h3" variant="section-title">
-          Newsletter
-        </Heading>
-        <p>
-          Join me for insights on SRE practices, observability patterns, and
-          building reliable distributed systems.
+export default function Home({ posts }) {
+  return (
+    <Layout description="Tech lead for AI platform engineering at base360.ai and first-author IEEE researcher in model compression.">
+      <section className="hero">
+        <h1>Tasnimul Mohammad Fahim</h1>
+        <p className="lead">
+          I lead AI platform engineering at base360.ai, and I research how to make large neural networks small enough to be useful.
         </p>
+        <DotField />
+      </section>
 
-        <Box my={4}>
-          <Newsletter />
-        </Box>
-      </Section>
-    </Container>
-  </Layout>
-)
+      <section id="research">
+        <h2>Research</h2>
+        <Figure wide name="distillation" alt="A drawn retinal image, then a 108.1 million parameter ensemble at 95.8% accuracy, then a 3.5 million parameter MobileNetV2 at 90.0%. Circle areas match parameter counts." />
+        <div className="split">
+          <div>
+            <h3><a href={PAPER.ieee}>{PAPER.title}</a></h3>
+            <p className="quiet">First author of seven. {PAPER.venue}.</p>
+            <p>
+              Diabetic retinopathy can cause blindness, and a model that grades it is more useful if it can run on modest hardware. We balanced the training data with synthetic retinal images, trained an EfficientNetV2-S and ViT-B/16 ensemble, then distilled it into a MobileNetV2 with 96.8% fewer parameters.
+            </p>
+            <p className="actions">
+              <a href={PAPER.ieee}>IEEE Xplore</a>
+              <a href={PAPER.fullText}>Full text</a>
+              <a href={PAPER.doi}>DOI</a>
+            </p>
+          </div>
+          <table>
+            <caption>Grading accuracy, and agreement with the reference grades (QWK, where 1 is perfect)</caption>
+            <thead><tr><th scope="col">Model and test data</th><th scope="col">Accuracy</th><th scope="col">QWK</th></tr></thead>
+            <tbody>
+              {RESULTS.map(([model, data, accuracy, qwk]) => (
+                <tr key={model + data}>
+                  <th scope="row">{model}<span>{data}</span></th><td>{accuracy}</td><td>{qwk}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-export default Home
-export { getServerSideProps } from '../components/chakra'
+      <section id="systems">
+        <h2>Systems I built to understand them</h2>
+        <p className="intro">Each one rebuilds a piece of core infrastructure from scratch, then tries to break it.</p>
+        <div className="systems">
+          {SYSTEMS.map(s => (
+            <article key={s.name}>
+              <a href={s.href} tabIndex={-1} aria-hidden="true"><Figure name={s.name} alt={s.alt} /></a>
+              <div>
+                <h3><a href={s.href}>{s.name}</a> <span>in {s.language}</span></h3>
+                <p>{s.text}</p>
+                {s.demo && <p className="actions"><a href={s.demo[1]}>{s.demo[0]}</a></p>}
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="quiet">The demos run on a free tier, so the first request can take about 50 seconds.</p>
+        <h3 className="sub">Applied AI</h3>
+        <dl className="applied">
+          {APPLIED.map(([name, href, text]) => (
+            <div key={name}><dt><a href={href}>{name}</a></dt><dd>{text}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <div className="experience">
+          <img src="/fahim.jpg" alt="Tasnimul Mohammad Fahim" loading="lazy" />
+          <ol>
+            {JOBS.map(j => (
+              <li key={j.role + j.when}>
+                <h3>{j.role}, {j.org}</h3>
+                <p className="quiet">{j.when}</p>
+                <p>{j.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="writing">
+        <h2>Writing</h2>
+        <PostList posts={posts} />
+        <p className="actions"><a href="/posts">All posts</a></p>
+      </section>
+    </Layout>
+  )
+}

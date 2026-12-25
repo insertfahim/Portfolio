@@ -1,26 +1,13 @@
-import NextLink from 'next/link'
-import {
-  Box,
-  Heading,
-  Text,
-  Container,
-  Divider,
-  Button
-} from '@chakra-ui/react'
+import Link from 'next/link'
+import Layout from '../components/Layout'
 
-const NotFound = () => {
+export default function NotFound() {
   return (
-    <Container>
-      <Heading as="h1">Not found</Heading>
-      <Text>The page you&apos;re looking for was not found.</Text>
-      <Divider my={6} />
-      <Box my={6} align="center">
-        <Button as={NextLink} href="/" colorScheme="teal">
-          Return to home
-        </Button>
-      </Box>
-    </Container>
+    <Layout title="Page not found" description="This page does not exist.">
+      <section className="plain">
+        <h1>There is no page here</h1>
+        <p>The link may be old. Start from the <Link href="/">home page</Link> or browse the <Link href="/posts">writing</Link>.</p>
+      </section>
+    </Layout>
   )
 }
-
-export default NotFound

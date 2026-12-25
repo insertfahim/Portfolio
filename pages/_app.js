@@ -1,35 +1,14 @@
-import Layout from '../components/layouts/main'
-import Fonts from '../components/fonts'
-import { AnimatePresence } from 'framer-motion'
-import Chakra from '../components/chakra'
-import Payhip from '../components/payhip'
+import { STIX_Two_Text } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
+import '../styles/site.css'
 
-if (typeof window !== 'undefined') {
-  window.history.scrollRestoration = 'manual'
-}
+const stix = STIX_Two_Text({ subsets: ['latin'], style: ['normal', 'italic'], display: 'swap' })
 
-function Website({ Component, pageProps, router }) {
+export default function App({ Component, pageProps }) {
   return (
-    <Chakra cookies={pageProps.cookies}>
-      <Fonts />
-      <Payhip />
-      <Layout router={router}>
-        <AnimatePresence
-          mode="wait"
-          initial={true}
-          onExitComplete={() => {
-            if (typeof window !== 'undefined') {
-              window.scrollTo({ top: 0 })
-            }
-          }}
-        >
-          <Component {...pageProps} key={router.route} />
-        </AnimatePresence>
-        <Analytics />
-      </Layout>
-    </Chakra>
+    <div className={`${stix.className} page`}>
+      <Component {...pageProps} />
+      <Analytics />
+    </div>
   )
 }
-
-export default Website
