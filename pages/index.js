@@ -1,6 +1,7 @@
-import DotField from '../components/DotField'
+import Link from 'next/link'
 import Figure from '../components/Figure'
 import Layout from '../components/Layout'
+import ModelScene from '../components/ModelScene'
 import PostList from '../components/PostList'
 import { APPLIED, JOBS, PAPER, RESULTS, SYSTEMS } from '../data/site'
 import { listPosts } from '../data/posts'
@@ -15,7 +16,7 @@ export default function Home({ posts }) {
         <p className="lead">
           I lead AI platform engineering at base360.ai, and I research how to make large neural networks small enough to be useful.
         </p>
-        <DotField />
+        <ModelScene />
       </section>
 
       <section id="research">
@@ -91,7 +92,7 @@ export default function Home({ posts }) {
       <section id="writing">
         <h2>Writing</h2>
         <PostList posts={posts} />
-        <p className="actions"><a href="/posts">All posts</a></p>
+        <p className="actions"><Link href="/posts">All posts</Link></p>
       </section>
     </Layout>
   )

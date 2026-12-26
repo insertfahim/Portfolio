@@ -1,10 +1,9 @@
 export default function Figure({ name, alt, wide = false }) {
   const base = `/figures/${name}`
-  return (
-    <picture>
-      {wide && <source media="(max-width: 640px)" srcSet={`${base}-phone.svg`} />}
-      <source media="(prefers-color-scheme: dark)" srcSet={`${base}${wide ? '-wide' : ''}-dark.svg`} />
-      <img src={`${base}${wide ? '-wide' : ''}-light.svg`} alt={alt} loading={wide ? undefined : 'lazy'} />
+  return ['light', 'dark'].map(theme => (
+    <picture key={theme} className={`${theme}-only`}>
+      {wide && <source media="(max-width: 640px)" srcSet={`${base}-phone-${theme}.svg`} />}
+      <img src={`${base}${wide ? '-wide' : ''}-${theme}.svg`} alt={alt} loading="lazy" />
     </picture>
-  )
+  ))
 }

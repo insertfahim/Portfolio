@@ -1,5 +1,6 @@
 import Head from 'next/head'
 import Link from 'next/link'
+import ThemeButton from './ThemeButton'
 import { EMAIL, LINKS, SITE } from '../data/site'
 
 export default function Layout({ title, description, path = '', children }) {
@@ -27,6 +28,7 @@ export default function Layout({ title, description, path = '', children }) {
           <Link href="/#experience">Experience</Link>
           <Link href="/posts">Writing</Link>
           <Link href="/resume">Résumé</Link>
+          <ThemeButton />
         </nav>
       </header>
       <main id="main">{children}</main>
